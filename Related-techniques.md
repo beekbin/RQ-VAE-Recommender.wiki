@@ -52,3 +52,14 @@ def loss_function(recon_x, x, mu, logvar):
     KLD = -0.5 * torch.sum(1 + logvar - mu.pow(2) - logvar.exp())
     return BCE + KLD
 ```
+
+
+# Residual-Quantized Variational AutoEncoder (RQ-VAE)
+![Screenshot 2025-03-09 at 11 23 15 AM](https://github.com/user-attachments/assets/aaaceebc-d2f8-4898-beec-cf444157857f)
+
+According to [google's paper:Recommender Systems with Generative Retrieval](https://arxiv.org/abs/2305.05065), 
+the Residual-Quantized Variational AutoEncoder (RQ-VAE) is a multi-level vector quantizer that applies quantization on residuals to generate a tuple of codewords
+(aka Semantic IDs in the google's paper). The Autoencoder is jointly trained by updating the quantization codebook and
+the DNN encoder-decoder parameters. 
+
+
