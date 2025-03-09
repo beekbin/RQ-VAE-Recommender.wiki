@@ -54,11 +54,17 @@ def loss_function(recon_x, x, mu, logvar):
 ```
 
 ## Explanation:
-* **Encoder**: Takes the input data (28x28 images) and passes it through fully connected layers to produce mean (mu) and log-variance (logvar) for the latent space representation.
-* **Reparameterization**: A random noise (eps) is sampled and combined with the mean and variance to generate a latent vector z (using the reparameterization trick).
-* **Decoder**: The latent vector z is passed through the decoder to reconstruct the image.
-* **Loss Function** : The loss consists of a reconstruction loss (how well the VAE reconstructs the input) and a KL divergence term (regularizing the latent space to be close to a unit Gaussian).
-* **Training**: The model is trained using backpropagation, with Adam as the optimizer.
+* **Encoder**: 
+Takes the input data (28x28 images) and passes it through fully connected layers to produce mean (mu) and log-variance (logvar) for the latent space representation.
+* **Reparameterization**: 
+A random noise (eps) is sampled and combined with the mean and variance to generate a latent vector z (using the reparameterization trick).
+* **Decoder**: 
+The latent vector z is passed through the decoder to reconstruct the image.
+* **Loss Function** : 
+The loss consists of a reconstruction loss (how well the VAE reconstructs the input) and a KL divergence term (regularizing the latent space to be close to a unit Gaussian).
+
+* **Training**: 
+The model is trained using backpropagation, with Adam as the optimizer.
 
 
 
