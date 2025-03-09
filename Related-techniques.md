@@ -10,7 +10,7 @@ It has some related techniques:
 # Variational Autoencoder (VAE)
 [Jim Wang's blog about VAE gives an excellent explanation of VAE](https://medium.com/@jimwang3589/variational-autoencoder-vae-7609893c80f4#:~:text=A%20Variational%20Autoencoder%20(VAE)%20is%20a%20type%20of%20generative%20model,from%20a%20learned%20latent%20distribution.). Following content is from Jim's blog
 
-`
+```
 class VAE(nn.Module):
     def __init__(self):
         super(VAE, self).__init__()
@@ -48,4 +48,4 @@ def loss_function(recon_x, x, mu, logvar):
     # KL Divergence term
     KLD = -0.5 * torch.sum(1 + logvar - mu.pow(2) - logvar.exp())
     return BCE + KLD
-`
+```
