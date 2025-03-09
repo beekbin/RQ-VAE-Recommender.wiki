@@ -9,8 +9,11 @@ It has some related techniques:
 
 # Variational Autoencoder (VAE)
 [Jim Wang's blog about VAE gives an excellent explanation of VAE](https://medium.com/@jimwang3589/variational-autoencoder-vae-7609893c80f4#:~:text=A%20Variational%20Autoencoder%20(VAE)%20is%20a%20type%20of%20generative%20model,from%20a%20learned%20latent%20distribution.). Following content is from Jim's blog
+![Screenshot 2025-03-09 at 11 20 36 AM](https://github.com/user-attachments/assets/ce89bead-1ac1-4cfa-9d34-cd1047687b01)
 
-```
+A Variational Autoencoder (VAE) is a type of generative model in machine learning that is used to learn a compressed representation of data while also being able to generate new, synthetic data points. VAEs are a form of autoencoder, but they incorporate probabilistic inference, allowing them to generate new samples by sampling from a learned latent distribution.
+
+```python
 class VAE(nn.Module):
     def __init__(self):
         super(VAE, self).__init__()
