@@ -1,0 +1,51 @@
+
+# Overview
+
+It has some related techniques:
+ * Variational Autoencoder (VAE) 
+ * Residual-Quantized Variational AutoEncoder (RQ-VAE)
+
+
+
+# Variational Autoencoder (VAE)
+[Jim Wang's blog about VAE gives an excellent explanation of VAE](https://medium.com/@jimwang3589/variational-autoencoder-vae-7609893c80f4#:~:text=A%20Variational%20Autoencoder%20(VAE)%20is%20a%20type%20of%20generative%20model,from%20a%20learned%20latent%20distribution.). Following content is from Jim's blog
+
+`
+class VAE(nn.Module):
+    def __init__(self):
+        super(VAE, self).__init__()
+        
+        # Encoder: Input -> Hidden layers
+        self.fc1 = nn.Linear(28*28, 400)  # Flattened input
+        self.fc21 = nn.Linear(400, 20)    # Mean of the latent space
+        self.fc22 = nn.Linear(400, 20)    # Log-variance of the latent space
+
+        # Decoder: Latent space -> Output
+        self.fc3 = nn.Linear(20, 400)
+        self.fc4 = nn.Linear(400, 28*28)  # Output size
+
+    def encode(self, x):
+        h1 = F.relu(self.fc1(x))
+        return self.fc21(h1), self.fc22(h1)  # Mean and log-variance
+
+    def reparameterize(self, mu, logvar):
+        std = torch.exp(0.5 * logvar)  # Standard deviation
+        eps = torch.randn_like(std)    # Sample epsilon
+        return mu + eps * std          # Reparameterization trick
+
+    def decode(self, z):
+        h3 = F.relu(self.fc3(z))
+        return torch.sigmoid(self.fc4(h3))
+
+    def forward(self, x):
+        mu, logvar = self.encode(x.view(-1, 28*28))  # Flatten input
+        z = self.reparameterize(mu, logvar)
+        return self.decode(z), mu, logvar
+
+# VAE Loss Function
+def loss_function(recon_x, x, mu, logvar):
+    BCE = F.binary_cross_entropy(recon_x, x.view(-1, 28*28), reduction='sum')
+    # KL Divergence term
+    KLD = -0.5 * torch.sum(1 + logvar - mu.pow(2) - logvar.exp())
+    return BCE + KLD
+`
