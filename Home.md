@@ -65,7 +65,7 @@ The latent vector z is passed through the decoder to reconstruct the image.
 * **Loss Function** : 
 The loss consists of a reconstruction loss (how well the VAE reconstructs the input) and a KL divergence term (regularizing the latent space to be close to a unit Gaussian). 
 
-![Screenshot 2025-03-09 at 11 33 04 AM](https://github.com/user-attachments/assets/778dcacb-0c88-4197-b0e3-2f3978fe39fa)
+![Screenshot 2025-03-09 at 11 57 07 PM](https://github.com/user-attachments/assets/7c085880-2ac4-4cba-9e97-be5d1bf5ef92)
 
 [KL divergence between two univariate Gaussians](https://stats.stackexchange.com/questions/7440/kl-divergence-between-two-univariate-gaussians)
 
